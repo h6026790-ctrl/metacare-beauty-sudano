@@ -26,6 +26,7 @@ export type Database = {
           state_id: string
           street: string
         }
+        ComputedFields: never
         Insert: {
           city_id: string
           created_at?: string
@@ -89,6 +90,7 @@ export type Database = {
           id: string
           metadata: Json | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -116,6 +118,7 @@ export type Database = {
           updated_at: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           bucket: string
@@ -143,6 +146,7 @@ export type Database = {
           tagline_ar: string | null
           tagline_en: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -176,6 +180,7 @@ export type Database = {
           product_id: string
           qty: number
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           cart_id: string
@@ -225,6 +230,7 @@ export type Database = {
           profile_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           profile_id: string
@@ -258,6 +264,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           description_ar?: string | null
           description_en?: string | null
@@ -293,6 +300,7 @@ export type Database = {
           sort_order: number
           state_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           is_active?: boolean
@@ -333,6 +341,7 @@ export type Database = {
           qr_expires_at: string
           qr_token: string
         }
+        ComputedFields: never
         Insert: {
           agent_id?: string | null
           assigned_at?: string
@@ -375,6 +384,7 @@ export type Database = {
           stock: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           product_id: string
           stock?: number
@@ -422,6 +432,7 @@ export type Database = {
           reference_type: string | null
           source: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           balance_after: number
@@ -480,6 +491,7 @@ export type Database = {
           name_en: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           city_id: string
           delivery_fee_sdg?: number
@@ -518,6 +530,7 @@ export type Database = {
           sent_at: string | null
           template: string
         }
+        ComputedFields: never
         Insert: {
           channel: string
           created_at?: string
@@ -555,6 +568,7 @@ export type Database = {
           product_id: string
           qty: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name_snapshot: string
@@ -610,6 +624,7 @@ export type Database = {
           id: string
           order_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           body: string
@@ -640,6 +655,7 @@ export type Database = {
           last_seq: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bucket: string
           last_seq?: number
@@ -661,6 +677,7 @@ export type Database = {
           order_id: string
           status: Database["public"]["Enums"]["order_status"]
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           at?: string
@@ -715,6 +732,7 @@ export type Database = {
           subtotal_sdg: number
           total_sdg: number
         }
+        ComputedFields: never
         Insert: {
           address_city: string
           address_neighborhood?: string | null
@@ -786,6 +804,7 @@ export type Database = {
           sort_order: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           product_id: string
@@ -845,6 +864,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand_id?: string | null
           category_id?: string | null
@@ -859,7 +879,7 @@ export type Database = {
           is_best_seller?: boolean
           is_featured?: boolean
           is_new?: boolean
-          is_on_sale?: boolean | null
+          is_on_sale?: never
           is_pick_of_day?: boolean
           name_ar: string
           name_en: string
@@ -881,7 +901,7 @@ export type Database = {
           is_best_seller?: boolean
           is_featured?: boolean
           is_new?: boolean
-          is_on_sale?: boolean | null
+          is_on_sale?: never
           is_pick_of_day?: boolean
           name_ar?: string
           name_en?: string
@@ -925,6 +945,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           code_hash?: string | null
@@ -980,6 +1001,7 @@ export type Database = {
           updated_at: string
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string | null
@@ -1008,6 +1030,7 @@ export type Database = {
           qty: number
           selling_price_sdg: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1072,6 +1095,7 @@ export type Database = {
           total_sdg: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
@@ -1129,6 +1153,7 @@ export type Database = {
           verified_at: string | null
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           address_city_id?: string | null
           address_neighborhood_id?: string | null
@@ -1223,6 +1248,7 @@ export type Database = {
           tiktok_url: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address_ar?: string
           address_en?: string
@@ -1267,6 +1293,7 @@ export type Database = {
           name_en: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           is_active?: boolean
@@ -1290,6 +1317,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1310,6 +1338,7 @@ export type Database = {
           product_id: string
           profile_id: string
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           product_id: string
@@ -1380,6 +1409,7 @@ export type Database = {
           price_sdg: number | null
           slug: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "products_brand_id_fkey"
@@ -1422,6 +1452,7 @@ export type Database = {
           name_en: string | null
           slug: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "products_brand_id_fkey"
@@ -1442,13 +1473,16 @@ export type Database = {
     }
     Functions: {
       approve_purchase_invoice: { Args: { _invoice_id: string }; Returns: Json }
-      archive_finished_records: { Args: never; Returns: number }
+      archive_finished_records: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       claim_order: { Args: { _order_id: string }; Returns: Json }
       confirm_delivery_by_qr: {
         Args: { _order_id: string; _token: string }
         Returns: Json
       }
-      expire_stale_orders: { Args: never; Returns: number }
+      expire_stale_orders: { Args: Record<PropertyKey, never>; Returns: number }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
