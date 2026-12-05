@@ -17,6 +17,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { scryptSync, randomBytes, timingSafeEqual } from "node:crypto";
 import { enforceRateLimit, RATE_LIMITS } from "./rate-limit.server";
+import { getWeakPasswordAuthMessage, passwordSchema, validatePassword } from "@/lib/password-policy";
 
 
 // ---------- helpers ----------
@@ -90,7 +91,7 @@ const submitSchema = z.object({
   full_name: z.string().trim().min(2).max(120),
   phone: z.string().trim().min(6).max(30),
   whatsapp: z.string().trim().min(6).max(30),
-  password: z.string().min(8).max(128),
+  password: passwordSchema,
   street: z.string().trim().max(500).optional().nullable(),
   notes: z.string().trim().max(500).optional().nullable(),
   state_id: z.string().uuid().optional().nullable(),
@@ -150,7 +151,7 @@ export const submitRegistrationRequest = createServerFn({ method: "POST" })
 // ---------- 2) PUBLIC: submit password-reset request ----------
 const resetSchema = z.object({
   phone: z.string().trim().min(6).max(30),
-  password: z.string().min(8).max(128),
+  password: passwordSchema,
 });
 
 export const submitPasswordResetRequest = createServerFn({ method: "POST" })
@@ -206,13 +207,22 @@ export const submitPasswordResetRequest = createServerFn({ method: "POST" })
 const verifySchema = z.object({
   phone: z.string().trim().min(6).max(30),
   otp: z.string().trim().regex(/^\d{6}$/),
-  password: z.string().min(8).max(128),
+  password: z.string(),
   request_type: z.enum(["register", "reset"]).default("register"),
 });
 
 export const verifyRegistrationOtp = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => verifySchema.parse(d))
   .handler(async ({ data }) => {
+    // Older requests may predate this policy. Reject before OTP verification
+    // so a policy failure never consumes one of the customer's OTP attempts.
+    const passwordResult = validatePassword(data.password);
+    if (!passwordResult.ok) {
+      throw new Error(
+        `${passwordResult.message.ar}، يرجى تقديم طلب جديد بكلمة مرور مختلفة. / ${passwordResult.message.en}. Please submit a new request with a different password.`,
+      );
+    }
+
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const phone = normalizePhone(data.phone);
 

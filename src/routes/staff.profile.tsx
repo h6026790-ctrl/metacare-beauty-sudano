@@ -10,6 +10,8 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { useMyProfile, useChangePassword } from "@/lib/api/queries";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { validatePassword } from "@/lib/password-policy";
+import { PasswordPolicyHint } from "@/components/PasswordPolicyHint";
 
 export const Route = createFileRoute("/staff/profile")({
   head: () => ({
@@ -106,8 +108,9 @@ function PasswordSection() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (next.length < 8) {
-      toast.error(ar ? "كلمة المرور الجديدة يجب ألا تقل عن 8 أحرف" : "New password must be at least 8 characters");
+    const passwordResult = validatePassword(next);
+    if (!passwordResult.ok) {
+      toast.error(passwordResult.message[lang]);
       return;
     }
     if (next !== confirm) {
@@ -136,7 +139,8 @@ function PasswordSection() {
         </div>
         <div>
           <Label className="mb-1.5 block text-xs text-muted-foreground">{ar ? "كلمة المرور الجديدة" : "New password"}</Label>
-          <Input required type="password" autoComplete="new-password" dir="ltr" minLength={8} value={next} onChange={(e) => setNext(e.target.value)} />
+          <Input required type="password" autoComplete="new-password" dir="ltr" minLength={8} maxLength={128} value={next} onChange={(e) => setNext(e.target.value)} />
+          <PasswordPolicyHint password={next} lang={lang} />
         </div>
         <div>
           <Label className="mb-1.5 block text-xs text-muted-foreground">{ar ? "تأكيد كلمة المرور" : "Confirm password"}</Label>

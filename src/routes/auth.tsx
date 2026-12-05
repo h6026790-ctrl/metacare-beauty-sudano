@@ -18,6 +18,8 @@ import { useStatesTree } from "@/lib/api/queries";
 import { MessageCircle, Clock } from "lucide-react";
 import { whatsappLink } from "@/lib/format";
 import { METACARE_WHATSAPP } from "@/lib/config";
+import { validatePassword } from "@/lib/password-policy";
+import { PasswordPolicyHint } from "@/components/PasswordPolicyHint";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [{ title: "Sign in — Metacare" }] }),
@@ -110,8 +112,9 @@ function AuthPage() {
   // ---- REGISTER / FORGOT: submit request → wait for OTP ----
   const sendRequest = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (form.password.length < 8) {
-      toast.error(lang === "ar" ? "كلمة المرور 8 أحرف على الأقل" : "Password must be at least 8 characters");
+    const passwordResult = validatePassword(form.password);
+    if (!passwordResult.ok) {
+      toast.error(passwordResult.message[lang]);
       return;
     }
     setBusy(true);
@@ -149,6 +152,13 @@ function AuthPage() {
   // ---- Verify OTP for register or reset, then sign in ----
   const verify = async (e: React.FormEvent) => {
     e.preventDefault();
+    const passwordResult = validatePassword(form.password);
+    if (!passwordResult.ok) {
+      toast.error(lang === "ar"
+        ? `${passwordResult.message.ar}، يرجى تقديم طلب جديد بكلمة مرور مختلفة.`
+        : `${passwordResult.message.en}. Please submit a new request with a different password.`);
+      return;
+    }
     setBusy(true);
     try {
       const res = await verifyFn({

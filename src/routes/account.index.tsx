@@ -21,6 +21,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { validatePassword } from "@/lib/password-policy";
+import { PasswordPolicyHint } from "@/components/PasswordPolicyHint";
 
 export const Route = createFileRoute("/account/")({
   head: () => ({
@@ -128,6 +130,11 @@ function AccountPage() {
 
   const savePassword = async (e: React.FormEvent) => {
     e.preventDefault();
+    const passwordResult = validatePassword(pw.new_password);
+    if (!passwordResult.ok) {
+      toast.error(passwordResult.message[lang]);
+      return;
+    }
     if (pw.new_password !== pw.confirm_password) {
       toast.error(lang === "ar" ? "كلمتا المرور غير متطابقتين" : "Passwords do not match");
       return;
@@ -291,7 +298,8 @@ function AccountPage() {
                   <Input required type="password" autoComplete="current-password" value={pw.current_password} onChange={(e) => setPw({ ...pw, current_password: e.target.value })} />
                 </Field>
                 <Field label={lang === "ar" ? "كلمة المرور الجديدة" : "New password"}>
-                  <Input required type="password" minLength={8} autoComplete="new-password" value={pw.new_password} onChange={(e) => setPw({ ...pw, new_password: e.target.value })} />
+                  <Input required type="password" minLength={8} maxLength={128} autoComplete="new-password" value={pw.new_password} onChange={(e) => setPw({ ...pw, new_password: e.target.value })} />
+                  <PasswordPolicyHint password={pw.new_password} lang={lang} />
                 </Field>
                 <Field label={lang === "ar" ? "تأكيد كلمة المرور" : "Confirm password"}>
                   <Input required type="password" minLength={8} autoComplete="new-password" value={pw.confirm_password} onChange={(e) => setPw({ ...pw, confirm_password: e.target.value })} />

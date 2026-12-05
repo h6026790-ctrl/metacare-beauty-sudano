@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { getWeakPasswordAuthMessage, passwordSchema } from "@/lib/password-policy";
 
 // ---------- PROFILE ----------
 export const getMyProfile = createServerFn({ method: "GET" })
@@ -105,10 +106,7 @@ export const upsertDefaultAddress = createServerFn({ method: "POST" })
 // ---------- PASSWORD ----------
 const passwordSchema = z.object({
   current_password: z.string().min(1, "أدخلي كلمة المرور الحالية / Enter your current password"),
-  new_password: z
-    .string()
-    .min(8, "كلمة المرور يجب أن تكون 8 أحرف على الأقل / Password must be at least 8 characters")
-    .max(128),
+  new_password: passwordSchema,
 });
 
 export const changeMyPassword = createServerFn({ method: "POST" })
@@ -147,7 +145,7 @@ export const changeMyPassword = createServerFn({ method: "POST" })
     const { error } = await supabaseAdmin.auth.admin.updateUserById(userId, {
       password: data.new_password,
     });
-    if (error) throw error;
+    if (error) throw new Error(getWeakPasswordAuthMessage(error) ?? error.message);
 
     return { ok: true };
   });

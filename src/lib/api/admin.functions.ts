@@ -5,6 +5,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { getWeakPasswordAuthMessage, validatePassword } from "@/lib/password-policy";
 
 export {
   adminListAllOrders,
@@ -115,7 +116,10 @@ export const adminCreateStaffAccount = createServerFn({ method: "POST" })
 
     const phone = normalizePhone(data.phone);
     const email = phoneToEmail(phone);
-    const password = randomBytes(15).toString("base64url");
+    let password: string;
+    do {
+      password = randomBytes(15).toString("base64url");
+    } while (!validatePassword(password).ok);
 
     const { data: created, error } = await supabaseAdmin.auth.admin.createUser({
       email,
@@ -128,7 +132,7 @@ export const adminCreateStaffAccount = createServerFn({ method: "POST" })
         skip_customer_role: true,
       },
     });
-    if (error) throw new Error(error.message);
+    if (error) throw new Error(getWeakPasswordAuthMessage(error) ?? error.message);
     const userId = created.user!.id;
 
     // Single role per user — staff only, never customer.
