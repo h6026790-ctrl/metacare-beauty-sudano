@@ -230,7 +230,7 @@ export const adminSetProductFlags = createServerFn({ method: "POST" })
       }
     }
 
-    const { error } = await context.supabase.from("products").update(flags).eq("id", productId);
+    const { error } = await context.supabase.from("products").update((({ is_on_sale: _s, ...rest }) => rest)(flags)).eq("id", productId);
     if (error) throw error;
     await context.supabase.from("audit_logs").insert({
       actor_id: context.userId, action: "admin.product_flags_set",
