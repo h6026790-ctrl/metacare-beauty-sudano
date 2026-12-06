@@ -287,7 +287,7 @@ export const verifyRegistrationOtp = createServerFn({ method: "POST" })
         email_confirm: true,
         user_metadata: { full_name: req.full_name, phone, whatsapp: req.whatsapp },
       });
-      if (createErr) throw createErr;
+      if (createErr) throw new Error(getWeakPasswordAuthMessage(createErr) ?? createErr.message);
       userId = created.user!.id;
     } else {
       if (!existing) throw new Error("لا يوجد حساب / No account");
@@ -296,7 +296,7 @@ export const verifyRegistrationOtp = createServerFn({ method: "POST" })
         password: data.password,
         email_confirm: true,
       });
-      if (updErr) throw updErr;
+      if (updErr) throw new Error(getWeakPasswordAuthMessage(updErr) ?? updErr.message);
     }
 
     await supabaseAdmin

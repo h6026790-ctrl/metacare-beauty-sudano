@@ -255,8 +255,8 @@ function AuthPage() {
                 <Input required type="tel" dir="ltr" placeholder="09xxxxxxxx"
                   value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} />
               </Field>
-              <Field label={lang === "ar" ? "كلمة المرور" : "Password"} hint={lang === "ar" ? "8 أحرف على الأقل" : "At least 8 characters"}>
-                <Input required type="password" minLength={8} autoComplete="new-password"
+              <Field label={lang === "ar" ? "كلمة المرور" : "Password"} hint={<PasswordPolicyHint password={form.password} lang={lang} />}>
+                <Input required type="password" minLength={8} maxLength={128} autoComplete="new-password"
                   value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
               </Field>
 
@@ -306,8 +306,8 @@ function AuthPage() {
                 <Input required type="tel" dir="ltr" placeholder="09xxxxxxxx"
                   value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
               </Field>
-              <Field label={lang === "ar" ? "كلمة المرور الجديدة" : "New password"} hint={lang === "ar" ? "8 أحرف على الأقل" : "At least 8 characters"}>
-                <Input required type="password" minLength={8} autoComplete="new-password"
+              <Field label={lang === "ar" ? "كلمة المرور الجديدة" : "New password"} hint={<PasswordPolicyHint password={form.password} lang={lang} />}>
+                <Input required type="password" minLength={8} maxLength={128} autoComplete="new-password"
                   value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
               </Field>
               <button type="submit" disabled={busy}
@@ -370,12 +370,12 @@ function Tab({ children, active, onClick }: { children: React.ReactNode; active?
     </button>
   );
 }
-function Field({ label, children, hint }: { label: string; children: React.ReactNode; hint?: string }) {
+function Field({ label, children, hint }: { label: string; children: React.ReactNode; hint?: React.ReactNode }) {
   return (
     <div>
       <Label className="mb-1.5 block text-xs text-muted-foreground">{label}</Label>
       {children}
-      {hint && <p className="mt-1 text-[11px] text-muted-foreground">{hint}</p>}
+      {typeof hint === "string" ? <p className="mt-1 text-[11px] text-muted-foreground">{hint}</p> : hint}
     </div>
   );
 }

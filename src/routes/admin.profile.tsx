@@ -114,7 +114,7 @@ function AdminProfile() {
           </div>
           <div>
             <Label className="mb-1.5 block text-xs text-muted-foreground">{ar ? "تأكيد كلمة المرور" : "Confirm password"}</Label>
-            <Input required type="password" autoComplete="new-password" dir="ltr" minLength={8} value={confirm} onChange={(e) => setConfirm(e.target.value)} />
+            <Input required type="password" autoComplete="new-password" dir="ltr" minLength={8} maxLength={128} value={confirm} onChange={(e) => setConfirm(e.target.value)} />
           </div>
           <div className="sm:col-span-2 flex justify-end">
             <button

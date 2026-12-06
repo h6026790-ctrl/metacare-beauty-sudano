@@ -302,10 +302,9 @@ function AccountPage() {
                   <PasswordPolicyHint password={pw.new_password} lang={lang} />
                 </Field>
                 <Field label={lang === "ar" ? "تأكيد كلمة المرور" : "Confirm password"}>
-                  <Input required type="password" minLength={8} autoComplete="new-password" value={pw.confirm_password} onChange={(e) => setPw({ ...pw, confirm_password: e.target.value })} />
+                  <Input required type="password" minLength={8} maxLength={128} autoComplete="new-password" value={pw.confirm_password} onChange={(e) => setPw({ ...pw, confirm_password: e.target.value })} />
                 </Field>
               </div>
-              <p className="text-xs text-muted-foreground">{lang === "ar" ? "٨ أحرف على الأقل." : "At least 8 characters."}</p>
               <button type="submit" disabled={changePassword.isPending} className="min-h-[44px] rounded-full border border-border px-6 text-sm font-medium text-foreground hover:bg-muted disabled:opacity-60">
                 {changePassword.isPending ? (lang === "ar" ? "جارٍ التحديث…" : "Updating…") : (lang === "ar" ? "تحديث كلمة المرور" : "Update password")}
               </button>

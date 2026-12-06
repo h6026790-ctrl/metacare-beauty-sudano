@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { getWeakPasswordAuthMessage, passwordSchema } from "@/lib/password-policy";
+import { getWeakPasswordAuthMessage, passwordSchema as newPasswordSchema } from "@/lib/password-policy";
 
 // ---------- PROFILE ----------
 export const getMyProfile = createServerFn({ method: "GET" })
@@ -106,7 +106,7 @@ export const upsertDefaultAddress = createServerFn({ method: "POST" })
 // ---------- PASSWORD ----------
 const passwordSchema = z.object({
   current_password: z.string().min(1, "أدخلي كلمة المرور الحالية / Enter your current password"),
-  new_password: passwordSchema,
+  new_password: newPasswordSchema,
 });
 
 export const changeMyPassword = createServerFn({ method: "POST" })
