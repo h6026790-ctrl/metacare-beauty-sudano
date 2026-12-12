@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/layout/AppShell";
 import { useI18n } from "@/i18n/I18nProvider";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -50,11 +50,6 @@ function FaqPage() {
             </AccordionItem>
           ))}
         </Accordion>
-
-        <div className="mt-10 rounded-2xl border border-border bg-card p-6 text-center shadow-glass">
-          <p className="text-sm text-muted-foreground">{t.visitor.registerBanner}</p>
-          <Link to="/auth" className="mt-4 inline-flex rounded-full gradient-brand px-6 py-3 text-sm font-medium text-primary-foreground shadow-glow">{t.visitor.registerCta}</Link>
-        </div>
       </section>
     </AppShell>
   );
