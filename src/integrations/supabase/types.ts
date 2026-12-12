@@ -378,6 +378,43 @@ export type Database = {
           },
         ]
       }
+      faq_items: {
+        Row: {
+          answer_ar: string
+          answer_en: string
+          created_at: string
+          id: string
+          is_published: boolean
+          question_ar: string
+          question_en: string
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer_ar?: string
+          answer_en?: string
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          question_ar?: string
+          question_en?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          answer_ar?: string
+          answer_en?: string
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          question_ar?: string
+          question_en?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       inventory: {
         Row: {
           product_id: string
@@ -796,6 +833,31 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      policy_pages: {
+        Row: {
+          body_ar: string
+          body_en: string
+          slug: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          body_ar?: string
+          body_en?: string
+          slug: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          body_ar?: string
+          body_en?: string
+          slug?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
       }
       product_images: {
         Row: {
