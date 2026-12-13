@@ -78,7 +78,7 @@ export function RegistrationRequestsPanel({ enabled = true, kind }: { enabled?: 
 
   const buildWaMsg = (r: any, otp: string) =>
     lang === "ar"
-      ? `مرحباً ${r.full_name}، رمز التحقق الخاص بكِ في ميتاكير: ${otp}\nأدخليه على الموقع لتفعيل حسابكِ.`
+      ? `مرحباً ${r.full_name}، رمز التحقق الخاص بك في ميتاكير: ${otp}\nأدخله على الموقع لتفعيل حسابك.`
       : `Hello ${r.full_name}, your Metacare verification code is: ${otp}\nEnter it on the website to activate your account.`;
 
 

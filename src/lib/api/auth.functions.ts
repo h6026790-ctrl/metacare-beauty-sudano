@@ -112,7 +112,7 @@ export const submitRegistrationRequest = createServerFn({ method: "POST" })
     const existing = await findUserByPhone(supabaseAdmin, phone);
     if (existing) {
       throw new Error(
-        "يوجد حساب مسجل بهذا الرقم. استخدمي تسجيل الدخول أو استعادة كلمة المرور. / An account already exists for this phone. Please sign in or use password reset.",
+        "يوجد حساب مسجل بهذا الرقم. استخدم تسجيل الدخول أو استعادة كلمة المرور. / An account already exists for this phone. Please sign in or use password reset.",
       );
     }
 
@@ -268,7 +268,7 @@ export const verifyRegistrationOtp = createServerFn({ method: "POST" })
       );
     }
     if (!verifyPassword(data.password, req.password_hash)) {
-      throw new Error("كلمة المرور لا تطابق التي أدخلتِها في الطلب / Password does not match the one submitted with the request");
+      throw new Error("كلمة المرور لا تطابق التي أدخلتها في الطلب / Password does not match the one submitted with the request");
     }
 
     const email = phoneToEmail(phone);

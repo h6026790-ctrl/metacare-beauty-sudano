@@ -18,11 +18,11 @@ export const PASSWORD_POLICY_MESSAGES: Record<PasswordPolicyFailureCode, Bilingu
     en: "Password must be no more than 128 characters",
   },
   too_common: {
-    ar: "كلمة المرور شائعة وضعيفة جداً، اختاري كلمة مختلفة",
+    ar: "كلمة المرور شائعة وضعيفة جداً، اختر كلمة مختلفة",
     en: "This password is too common and weak, please choose a different one",
   },
   repeated_character: {
-    ar: "كلمة المرور ضعيفة جداً، اختاري كلمة مختلفة",
+    ar: "كلمة المرور ضعيفة جداً، اختر كلمة مختلفة",
     en: "This password is too weak, please choose a different one",
   },
 };

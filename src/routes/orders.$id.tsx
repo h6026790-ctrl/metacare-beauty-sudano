@@ -57,7 +57,7 @@ function OrderPage() {
   const waHref = whatsappLink(METACARE_WHATSAPP, waMessage);
 
   const confirmDelivery = async () => {
-    if (!token.trim()) { toast.error(lang === "ar" ? "أدخلي رمز QR" : "Enter QR token"); return; }
+    if (!token.trim()) { toast.error(lang === "ar" ? "أدخل رمز QR" : "Enter QR token"); return; }
     const { error } = await supabase.rpc("confirm_delivery_by_qr", { _order_id: id, _token: token.trim() });
     if (error) toast.error(error.message);
     else { toast.success(lang === "ar" ? "تم تأكيد الاستلام" : "Delivery confirmed"); setToken(""); refetch(); }

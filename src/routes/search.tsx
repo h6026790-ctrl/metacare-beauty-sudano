@@ -56,7 +56,7 @@ function SearchPage() {
 
         <div className="mt-8">
           {!search.q ? (
-            <p className="text-sm text-muted-foreground">{lang === "ar" ? "اكتبي اسم المنتج أو العلامة" : "Type a product, brand or category"}</p>
+            <p className="text-sm text-muted-foreground">{lang === "ar" ? "اكتب اسم المنتج أو العلامة" : "Type a product, brand or category"}</p>
           ) : results.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t.search.noResults}</p>
           ) : (

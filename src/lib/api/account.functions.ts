@@ -105,7 +105,7 @@ export const upsertDefaultAddress = createServerFn({ method: "POST" })
 
 // ---------- PASSWORD ----------
 const passwordSchema = z.object({
-  current_password: z.string().min(1, "أدخلي كلمة المرور الحالية / Enter your current password"),
+  current_password: z.string().min(1, "أدخل كلمة المرور الحالية / Enter your current password"),
   new_password: newPasswordSchema,
 });
 

@@ -113,7 +113,7 @@ function AccountPage() {
   const saveAddress = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!addr.state_id || !addr.city_id || !addr.street.trim()) {
-      toast.error(lang === "ar" ? "أكملي الولاية والمدينة والشارع" : "Please fill in state, city and street");
+      toast.error(lang === "ar" ? "أكمل الولاية والمدينة والشارع" : "Please fill in state, city and street");
       return;
     }
     try {
@@ -156,7 +156,7 @@ function AccountPage() {
             <div className="min-w-0">
               <p className="text-xs uppercase tracking-[0.2em] opacity-80">{t.customer.welcome}</p>
               <h1 className="truncate font-display text-2xl md:text-3xl">
-                {profile?.full_name || (lang === "ar" ? "عميلة ميتاكير" : "Metacare customer")}
+                {profile?.full_name || (lang === "ar" ? "عميل ميتاكير" : "Metacare customer")}
               </h1>
               <p className="mt-0.5 text-sm opacity-90" dir="ltr">{profile?.phone}</p>
             </div>
@@ -178,7 +178,7 @@ function AccountPage() {
 
           {!profileComplete && (
             <p className="mt-4 rounded-2xl bg-primary-foreground/10 p-3 text-xs">
-              {lang === "ar" ? "أكملي بياناتكِ في الملف الشخصي لتسهيل عملية الشراء." : "Please complete your profile to speed up checkout."}
+              {lang === "ar" ? "أكمل بياناتك في الملف الشخصي لتسهيل عملية الشراء." : "Please complete your profile to speed up checkout."}
             </p>
           )}
         </header>
@@ -254,7 +254,7 @@ function AccountPage() {
               </div>
               <p className="text-xs text-muted-foreground">
                 {lang === "ar"
-                  ? "لتعديل الاسم أو رقم الجوال، أرسلي طلب تعديل أدناه — تراجعه خدمة العملاء وترسل لكِ رمز تأكيد عبر واتساب."
+                  ? "لتعديل الاسم أو رقم الجوال، أرسل طلب تعديل أدناه — تراجعه خدمة العملاء وترسل لك رمز تأكيد عبر واتساب."
                   : "To change your name or phone number, submit a change request below — customer service will review it and send you a confirmation code on WhatsApp."}
               </p>
             </div>
@@ -418,7 +418,7 @@ function ProfileChangeCard({
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.full_name.trim() && !form.phone.trim()) {
-      toast.error(lang === "ar" ? "أدخلي الاسم الجديد أو الرقم الجديد" : "Enter a new name or a new phone number");
+      toast.error(lang === "ar" ? "أدخل الاسم الجديد أو الرقم الجديد" : "Enter a new name or a new phone number");
       return;
     }
     try {
@@ -438,8 +438,8 @@ function ProfileChangeCard({
       setCode("");
       toast.success(
         res?.phoneChanged
-          ? (lang === "ar" ? "تم تحديث بياناتكِ. استخدمي الرقم الجديد عند تسجيل الدخول." : "Your details are updated. Use the new number to sign in.")
-          : (lang === "ar" ? "تم تحديث بياناتكِ" : "Your details are updated"),
+          ? (lang === "ar" ? "تم تحديث بياناتك. استخدم الرقم الجديد عند تسجيل الدخول." : "Your details are updated. Use the new number to sign in.")
+          : (lang === "ar" ? "تم تحديث بياناتك" : "Your details are updated"),
       );
     } catch (err) { toast.error(errMsg(err)); }
   };
@@ -455,8 +455,8 @@ function ProfileChangeCard({
           <div className="rounded-xl bg-muted/50 p-4 text-xs text-muted-foreground">
             <p className="font-medium text-foreground">
               {req.status === "approved"
-                ? (lang === "ar" ? "تمت الموافقة — أدخلي رمز التأكيد" : "Approved — enter the confirmation code")
-                : (lang === "ar" ? "طلبكِ قيد المراجعة لدى خدمة العملاء" : "Your request is under review by customer service")}
+                ? (lang === "ar" ? "تمت الموافقة — أدخل رمز التأكيد" : "Approved — enter the confirmation code")
+                : (lang === "ar" ? "طلبك قيد المراجعة لدى خدمة العملاء" : "Your request is under review by customer service")}
             </p>
             {req.requested_name && (
               <p className="mt-1">

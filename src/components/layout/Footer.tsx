@@ -13,7 +13,7 @@ export function Footer() {
           <Logo />
           <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
             {lang === "ar"
-              ? "ميتاكير بيوتي — وجهتكِ الفاخرة للعناية بالبشرة، المكياج والعطور في ود مدني."
+              ? "ميتاكير بيوتي — وجهتك الفاخرة للعناية بالبشرة، المكياج والعطور في ود مدني."
               : "Metacare Beauty — your luxury destination for skincare, makeup and fragrance in Wad Madani."}
           </p>
           <FooterSocials />

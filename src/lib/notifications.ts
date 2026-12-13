@@ -14,22 +14,22 @@ export type CustomerNotification = {
 };
 
 const TITLES: Record<OrderStatus, { ar: string; en: string }> = {
-  new: { ar: "تم استلام طلبكِ", en: "Order received" },
-  review: { ar: "طلبكِ قيد المراجعة", en: "Order under review" },
+  new: { ar: "تم استلام طلبك", en: "Order received" },
+  review: { ar: "طلبك قيد المراجعة", en: "Order under review" },
   paid: { ar: "تم تأكيد الدفع", en: "Payment confirmed" },
-  shipping: { ar: "طلبكِ في الطريق", en: "Order on the way" },
-  delivered: { ar: "تم تسليم طلبكِ", en: "Order delivered" },
+  shipping: { ar: "طلبك في الطريق", en: "Order on the way" },
+  delivered: { ar: "تم تسليم طلبك", en: "Order delivered" },
   cancelled: { ar: "تم إلغاء الطلب", en: "Order cancelled" },
   returned: { ar: "تم تسجيل الإرجاع", en: "Return recorded" },
 };
 
 const BODIES: Record<OrderStatus, { ar: string; en: string }> = {
-  new: { ar: "سنتواصل معكِ عبر واتساب لتأكيد التفاصيل.", en: "We will reach out on WhatsApp to confirm details." },
+  new: { ar: "سنتواصل معك عبر واتساب لتأكيد التفاصيل.", en: "We will reach out on WhatsApp to confirm details." },
   review: { ar: "فريقنا يراجع الطلب ويتحقق من التوفر.", en: "Our team is reviewing availability." },
-  paid: { ar: "جارٍ تجهيز طلبكِ للشحن.", en: "We are preparing your order for delivery." },
-  shipping: { ar: "سيصلكِ الطلب قريباً — تابعي عبر واتساب.", en: "Your order is out for delivery." },
-  delivered: { ar: "نتمنى أن تنال المنتجات إعجابكِ.", en: "We hope you love your products." },
-  cancelled: { ar: "للاستفسار تواصلي مع خدمة العملاء.", en: "Contact customer service for details." },
+  paid: { ar: "جارٍ تجهيز طلبك للشحن.", en: "We are preparing your order for delivery." },
+  shipping: { ar: "سيصلك الطلب قريباً — تابع عبر واتساب.", en: "Your order is out for delivery." },
+  delivered: { ar: "نتمنى أن تنال المنتجات إعجابك.", en: "We hope you love your products." },
+  cancelled: { ar: "للاستفسار تواصل مع خدمة العملاء.", en: "Contact customer service for details." },
   returned: { ar: "تم تسجيل الإرجاع بنجاح.", en: "Your return has been recorded." },
 };
 

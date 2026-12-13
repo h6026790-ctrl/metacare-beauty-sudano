@@ -8,7 +8,7 @@ export function CustomerOnlyNotice() {
   return (
     <AppShell>
       <div className="p-16 text-center text-muted-foreground">
-        {lang === "ar" ? "هذه الصفحة مخصصة لحسابات العميلات فقط" : "This page is for customer accounts only"}
+        {lang === "ar" ? "هذه الصفحة مخصصة لحسابات العملاء فقط" : "This page is for customer accounts only"}
         <div className="mt-4">
           <Link to="/" className="text-primary hover:underline">
             {lang === "ar" ? "العودة للرئيسية" : "Back home"}

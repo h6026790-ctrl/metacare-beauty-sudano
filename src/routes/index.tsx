@@ -108,7 +108,7 @@ function HomePage() {
               className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-glass transition hover:-translate-y-0.5 hover:shadow-elevated">
               <span className="absolute -end-6 -top-6 text-7xl text-accent/20 transition group-hover:text-accent/40">{c.icon}</span>
               <p className="font-display text-xl text-foreground">{c.name[lang]}</p>
-              <p className="mt-1 text-xs text-muted-foreground">{lang === "ar" ? "اكتشفي المجموعة" : "Explore the collection"}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{lang === "ar" ? "اكتشف المجموعة" : "Explore the collection"}</p>
             </Link>
           ))}
         </div>
@@ -145,7 +145,7 @@ function HomePage() {
             <h3 className="max-w-md font-display text-3xl text-primary-foreground md:text-5xl">
               {lang === "ar" ? "خصم حتى ٢٠٪ على عروض هذا الأسبوع" : "Up to 20% off this week"}
             </h3>
-            <Link to="/offers" className="mt-2 w-fit rounded-full bg-primary-foreground px-5 py-2.5 text-sm font-medium text-primary">{lang === "ar" ? "استكشفي العروض" : "See offers"}</Link>
+            <Link to="/offers" className="mt-2 w-fit rounded-full bg-primary-foreground px-5 py-2.5 text-sm font-medium text-primary">{lang === "ar" ? "استكشف العروض" : "See offers"}</Link>
           </div>
         </div>
       </section>
@@ -168,7 +168,7 @@ function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-14">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-3xl text-foreground md:text-4xl">{t.home.trustTitle}</h2>
-          <p className="mt-3 text-muted-foreground">{lang === "ar" ? "أربعة أسباب تجعلنا وجهتكِ الأولى للجمال." : "Four reasons we're your first stop for beauty."}</p>
+          <p className="mt-3 text-muted-foreground">{lang === "ar" ? "أربعة أسباب تجعلنا وجهتك الأولى للجمال." : "Four reasons we're your first stop for beauty."}</p>
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <TrustCard icon={ShieldCheck} title={t.home.trust1Title} sub={t.home.trust1Sub} />
@@ -216,7 +216,7 @@ function HomePage() {
 
       {/* Testimonials placeholder */}
       <section className="mx-auto max-w-7xl px-4 py-10">
-        <h2 className="mb-5 font-display text-2xl text-foreground md:text-3xl">{lang === "ar" ? "آراء عميلاتنا" : "Customer stories"}</h2>
+        <h2 className="mb-5 font-display text-2xl text-foreground md:text-3xl">{lang === "ar" ? "آراء عملائنا" : "Customer stories"}</h2>
         <div className="grid gap-4 md:grid-cols-3">
           {[1,2,3].map((i) => (
             <div key={i} className="rounded-2xl border border-border bg-card p-5 shadow-glass">
@@ -226,7 +226,7 @@ function HomePage() {
                   ? "تجربة رائعة، منتجات أصلية والتوصيل كان سريعاً جداً."
                   : "A wonderful experience — authentic products, delivered very fast."}
               </p>
-              <p className="mt-3 text-xs text-muted-foreground">— {lang === "ar" ? "عميلة من ود مدني" : "Customer, Wad Madani"}</p>
+              <p className="mt-3 text-xs text-muted-foreground">— {lang === "ar" ? "عميل من ود مدني" : "Customer, Wad Madani"}</p>
             </div>
           ))}
         </div>

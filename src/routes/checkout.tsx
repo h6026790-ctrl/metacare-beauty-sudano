@@ -102,7 +102,7 @@ function CheckoutPage() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!stateRow || !cityRow) { toast.error(lang === "ar" ? "اختاري الولاية والمدينة" : "Pick state & city"); return; }
+    if (!stateRow || !cityRow) { toast.error(lang === "ar" ? "اختر الولاية والمدينة" : "Pick state & city"); return; }
     setSubmitting(true);
     try {
       const res = await place.mutateAsync({
@@ -153,7 +153,7 @@ function CheckoutPage() {
               </div>
               <p className="mt-3 text-xs text-muted-foreground">
                 {lang === "ar" ? (
-                  <>الاسم ورقم الواتساب مأخوذان من حسابك. لتعديلهما انتقلي إلى <Link to="/account" className="text-primary underline underline-offset-2">إعدادات الحساب</Link>.</>
+                  <>الاسم ورقم الواتساب مأخوذان من حسابك. لتعديلهما انتقل إلى <Link to="/account" className="text-primary underline underline-offset-2">إعدادات الحساب</Link>.</>
                 ) : (
                   <>Name and WhatsApp number come from your account. To change them, go to <Link to="/account" className="text-primary underline underline-offset-2">account settings</Link>.</>
                 )}
@@ -191,16 +191,16 @@ function CheckoutPage() {
               <h3 className="mb-3 flex items-center gap-2 font-display text-lg text-foreground"><ShieldCheck className="h-4 w-4 text-primary" />{t.checkout.payment}</h3>
               <div className="rounded-xl border border-primary/30 bg-primary/5 p-4">
                 <p className="text-sm font-medium text-foreground">
-                  {lang === "ar" ? "سيتواصل معكِ فريق خدمة العملاء" : "Customer Service will contact you"}
+                  {lang === "ar" ? "سيتواصل معك فريق خدمة العملاء" : "Customer Service will contact you"}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   {lang === "ar"
-                    ? "بعد تأكيد الطلب، سيتواصل معكِ فريق خدمة العملاء عبر واتساب لترتيب الدفع وتفاصيل التوصيل. لا حاجة لإدخال أي بيانات دفع الآن."
+                    ? "بعد تأكيد الطلب، سيتواصل معك فريق خدمة العملاء عبر واتساب لترتيب الدفع وتفاصيل التوصيل. لا حاجة لإدخال أي بيانات دفع الآن."
                     : "After you place this order, our Customer Service team will reach out on WhatsApp to arrange payment and delivery. No payment details are required here."}
                 </p>
                 <a href={whatsappLink(METACARE_WHATSAPP, lang === "ar" ? "مرحباً، لدي طلب جديد وأودّ ترتيب الدفع والتوصيل" : "Hi, I have a new order and would like to arrange payment and delivery")} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-full bg-success px-4 py-2 text-xs font-medium text-success-foreground">
                   <MessageCircle className="h-3.5 w-3.5" />
-                  {lang === "ar" ? "تواصلي معنا عبر واتساب" : "Contact us on WhatsApp"}
+                  {lang === "ar" ? "تواصل معنا عبر واتساب" : "Contact us on WhatsApp"}
                 </a>
               </div>
             </Card>

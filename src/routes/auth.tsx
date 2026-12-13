@@ -96,7 +96,7 @@ function AuthPage() {
       const email = phoneToEmail(normalizePhone(form.phone));
       const { error } = await supabase.auth.signInWithPassword({ email, password: form.password });
       if (error) throw error;
-      toast.success(lang === "ar" ? "أهلاً بكِ" : "Welcome");
+      toast.success(lang === "ar" ? "أهلاً بك" : "Welcome");
       navigate({ to: await destinationForCurrentUser() });
     } catch (err: any) {
       toast.error(
@@ -138,7 +138,7 @@ function AuthPage() {
       }
       toast.success(
         lang === "ar"
-          ? "تم استلام طلبكِ. سيتواصل معكِ فريق خدمة العملاء عبر واتساب بالرمز."
+          ? "تم استلام طلبك. سيتواصل معك فريق خدمة العملاء عبر واتساب بالرمز."
           : "Request received. Customer Service will send your code on WhatsApp shortly.",
       );
       setStep("otp");
@@ -176,7 +176,7 @@ function AuthPage() {
       if (error) throw error;
       toast.success(
         mode === "register"
-          ? (lang === "ar" ? "تم تفعيل حسابكِ" : "Account activated")
+          ? (lang === "ar" ? "تم تفعيل حسابك" : "Account activated")
           : (lang === "ar" ? "تم تحديث كلمة المرور" : "Password updated"),
       );
       navigate({ to: await destinationForCurrentUser() });
@@ -197,7 +197,7 @@ function AuthPage() {
         <div className="hidden space-y-5 md:block">
           <Logo />
           <h1 className="font-display text-4xl text-foreground">
-            {lang === "ar" ? "أهلاً بكِ في ميتاكير" : "Welcome to Metacare"}
+            {lang === "ar" ? "أهلاً بك في ميتاكير" : "Welcome to Metacare"}
           </h1>
           <p className="max-w-md text-base leading-relaxed text-muted-foreground">
             {lang === "ar"
@@ -233,10 +233,10 @@ function AuthPage() {
               </button>
               <button type="button" onClick={() => resetForm("forgot")}
                 className="block w-full pt-1 text-center text-xs text-primary hover:underline">
-                {lang === "ar" ? "نسيتِ كلمة المرور؟" : "Forgot password?"}
+                {lang === "ar" ? "نسيت كلمة المرور؟" : "Forgot password?"}
               </button>
               <Link to="/" className="block pt-2 text-center text-xs text-muted-foreground hover:text-foreground">
-                {lang === "ar" ? "تصفّحي كزائرة" : "Browse as guest"}
+                {lang === "ar" ? "تصفّح كزائر" : "Browse as guest"}
               </Link>
             </form>
           )}
@@ -251,7 +251,7 @@ function AuthPage() {
                 <Input required type="tel" dir="ltr" placeholder="09xxxxxxxx"
                   value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
               </Field>
-              <Field label={lang === "ar" ? "رقم الواتساب" : "WhatsApp number"} hint={lang === "ar" ? "نستخدمه للتواصل بشأن طلباتكِ" : "Used to reach you about your orders"}>
+              <Field label={lang === "ar" ? "رقم الواتساب" : "WhatsApp number"} hint={lang === "ar" ? "نستخدمه للتواصل بشأن طلباتك" : "Used to reach you about your orders"}>
                 <Input required type="tel" dir="ltr" placeholder="09xxxxxxxx"
                   value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} />
               </Field>
@@ -299,7 +299,7 @@ function AuthPage() {
             <form onSubmit={sendRequest} className="space-y-3">
               <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4 text-xs text-muted-foreground">
                 {lang === "ar"
-                  ? "أدخلي رقم جوالكِ وكلمة المرور الجديدة. سيتواصل معكِ فريق خدمة العملاء عبر واتساب بالرمز، ثم يمكنكِ التحقق وتفعيل كلمة المرور الجديدة."
+                  ? "أدخل رقم جوالك وكلمة المرور الجديدة. سيتواصل معك فريق خدمة العملاء عبر واتساب بالرمز، ثم يمكنك التحقق وتفعيل كلمة المرور الجديدة."
                   : "Enter your phone number and the new password you want. Customer Service will WhatsApp you a code; enter it to activate the new password."}
               </div>
               <Field label={lang === "ar" ? "رقم الجوال" : "Mobile number"}>
@@ -331,7 +331,7 @@ function AuthPage() {
                 </div>
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   {lang === "ar"
-                    ? "سيتواصل معكِ فريق خدمة العملاء عبر واتساب لإرسال الرمز المكوّن من 6 أرقام."
+                    ? "سيتواصل معك فريق خدمة العملاء عبر واتساب لإرسال الرمز المكوّن من 6 أرقام."
                     : "Our Customer Service team will WhatsApp you the 6-digit code."}
                 </p>
                 <a href={whatsappLink(METACARE_WHATSAPP, waitingMsg)} target="_blank" rel="noreferrer"

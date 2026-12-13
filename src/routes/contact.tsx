@@ -9,7 +9,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "تواصل معنا — Contact Metacare Beauty" },
-      { name: "description", content: "تواصلي مع فريق ميتاكير بيوتي عبر واتساب، الهاتف أو البريد الإلكتروني." },
+      { name: "description", content: "تواصل مع فريق ميتاكير بيوتي عبر واتساب، الهاتف أو البريد الإلكتروني." },
       { property: "og:title", content: "تواصل — Metacare Beauty" },
       { property: "og:url", content: "https://metacare-beauty-sudano.lovable.app/contact" },
     ],
@@ -159,7 +159,7 @@ function ContactChannels() {
         )}
       </div>
       {!waNumber && (
-        <p className="mt-3 text-center text-xs text-muted-foreground">{ar ? "تابعينا على منصاتنا" : "Follow us on our channels"}</p>
+        <p className="mt-3 text-center text-xs text-muted-foreground">{ar ? "تابعنا على منصاتنا" : "Follow us on our channels"}</p>
       )}
     </div>
   );

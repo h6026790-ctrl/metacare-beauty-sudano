@@ -71,7 +71,7 @@ export function ProfileChangeRequestsPanel({ enabled = true }: { enabled?: boole
 
   const buildWaMsg = (r: any, code: string) =>
     lang === "ar"
-      ? `مرحباً ${r.current_name ?? ""}، رمز تأكيد تعديل بياناتكِ في ميتاكير هو: ${code} (صالح لمدة 30 دقيقة)`
+      ? `مرحباً ${r.current_name ?? ""}، رمز تأكيد تعديل بياناتك في ميتاكير هو: ${code} (صالح لمدة 30 دقيقة)`
       : `Hello ${r.current_name ?? ""}, your Metacare profile update confirmation code is: ${code} (valid for 30 minutes)`;
 
   return (
