@@ -1,0 +1,1 @@
+ALTER TABLE public.policy_pages ADD CONSTRAINT policy_pages_slug_terms_privacy CHECK (slug IN ('terms','privacy'));
