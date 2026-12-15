@@ -62,6 +62,7 @@ function AuthPage() {
   const { data: tree = [] } = useStatesTree();
 
   const [mode, setMode] = useState<Mode>("login");
+  const [unknownResetPhone, setUnknownResetPhone] = useState(false);
   const [step, setStep] = useState<"form" | "otp">("form");
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState({
@@ -84,6 +85,7 @@ function AuthPage() {
 
   const resetForm = (m: Mode) => {
     setMode(m);
+    setUnknownResetPhone(false);
     setStep("form");
     setForm((f) => ({ ...f, otp: "", password: "" }));
   };
@@ -112,6 +114,7 @@ function AuthPage() {
   // ---- REGISTER / FORGOT: submit request → wait for OTP ----
   const sendRequest = async (e: React.FormEvent) => {
     e.preventDefault();
+    setUnknownResetPhone(false);
     const passwordResult = validatePassword(form.password);
     if (!passwordResult.ok) {
       toast.error(passwordResult.message[lang]);
@@ -143,6 +146,7 @@ function AuthPage() {
       );
       setStep("otp");
     } catch (err: any) {
+      if (mode === "forgot" && (err.message?.includes("This number is not registered") || err.message?.includes("هذا الرقم غير مسجّل"))) setUnknownResetPhone(true);
       toast.error(err.message || (lang === "ar" ? "تعذّر الإرسال" : "Failed"));
     } finally {
       setBusy(false);
@@ -297,6 +301,10 @@ function AuthPage() {
           {/* ---------------- FORGOT PASSWORD ---------------- */}
           {mode === "forgot" && step === "form" && (
             <form onSubmit={sendRequest} className="space-y-3">
+              {unknownResetPhone && <div role="alert" className="rounded-xl border border-destructive/30 p-3 text-sm">
+                <p>{lang === "ar" ? "هذا الرقم غير مسجّل لدينا، يمكنك إنشاء حساب جديد" : "This number is not registered. You can create a new account"}</p>
+                <button type="button" className="mt-2 text-primary underline" onClick={() => resetForm("register")}>{lang === "ar" ? "إنشاء حساب جديد" : "Create a new account"}</button>
+              </div>}
               <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4 text-xs text-muted-foreground">
                 {lang === "ar"
                   ? "أدخل رقم جوالك وكلمة المرور الجديدة. سيتواصل معك فريق خدمة العملاء عبر واتساب بالرمز، ثم يمكنك التحقق وتفعيل كلمة المرور الجديدة."

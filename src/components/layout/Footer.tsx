@@ -33,7 +33,6 @@ export function Footer() {
         <FooterCol title={t.footer.legal} links={[
           { label: t.footer.privacy, to: "/policies/privacy" },
           { label: t.footer.terms, to: "/policies/terms" },
-          { label: t.footer.returns, to: "/policies/returns" },
         ]} />
       </div>
       <div className="border-t border-border">

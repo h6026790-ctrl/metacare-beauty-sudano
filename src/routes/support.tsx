@@ -28,7 +28,7 @@ function SupportPage() {
 
   const cards = [
     { icon: Truck, title: t.nav.delivery, body: t.delivery.lead ?? "", to: "/delivery" as const },
-    { icon: RotateCcw, title: t.footer.returns, body: t.policies.returnsIntro, to: "/policies/returns" as const },
+    { icon: RotateCcw, title: t.footer.terms, body: t.faq.a5, to: "/policies/terms" as const },
     { icon: HelpCircle, title: t.customer.faqShort, body: t.faq.lead ?? "", to: "/faq" as const },
     { icon: ShieldCheck, title: t.footer.privacy, body: t.policies.privacyIntro, to: "/policies/privacy" as const },
   ];

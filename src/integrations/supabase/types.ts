@@ -1553,6 +1553,10 @@ export type Database = {
         Returns: boolean
       }
       is_staff_or_admin: { Args: { _user_id: string }; Returns: boolean }
+      move_faq_item: {
+        Args: { _direction: number; _id: string }
+        Returns: undefined
+      }
       place_order: {
         Args: {
           _address_city: string

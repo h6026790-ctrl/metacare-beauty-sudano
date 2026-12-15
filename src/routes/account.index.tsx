@@ -328,7 +328,6 @@ function AccountPage() {
               <div className="mt-3 flex flex-wrap gap-3 text-sm">
                 <Link to="/policies/privacy" className="text-primary hover:underline">{t.footer.privacy}</Link>
                 <Link to="/policies/terms" className="text-primary hover:underline">{t.footer.terms}</Link>
-                <Link to="/policies/returns" className="text-primary hover:underline">{t.footer.returns}</Link>
               </div>
             </div>
           </TabsContent>

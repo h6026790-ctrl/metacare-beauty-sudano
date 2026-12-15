@@ -164,8 +164,7 @@ export const submitPasswordResetRequest = createServerFn({ method: "POST" })
 
     const existing = await findUserByPhone(supabaseAdmin, phone);
 
-    // Anti-enumeration: an unknown phone gets the same success-shaped answer
-    // as a known one. The real outcome is recorded in audit_logs instead.
+    // Unknown-phone attempts remain audited, without creating a reset request.
     if (!existing) {
       await supabaseAdmin.from("audit_logs").insert({
         action: "registration.reset_requested_unknown_phone",
@@ -173,7 +172,7 @@ export const submitPasswordResetRequest = createServerFn({ method: "POST" })
         entity_id: null,
         metadata: { phone },
       });
-      return { requestId: null, phone };
+      throw new Error("هذا الرقم غير مسجّل لدينا، يمكنك إنشاء حساب جديد / This number is not registered. You can create a new account");
     }
 
     // Expire any earlier pending reset requests for the same phone.

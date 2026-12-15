@@ -15,6 +15,13 @@
       "when": 1797268826340,
       "tag": "0001_policy_pages_terms_privacy_only",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797353611445,
+      "tag": "0002_faq_atomic_reordering",
+      "breakpoints": true
     }
   ]
 }

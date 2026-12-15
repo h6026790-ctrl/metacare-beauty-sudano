@@ -32,6 +32,7 @@ import { Route as AccountWishlistRouteImport } from './routes/account.wishlist'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminActivityRouteImport } from './routes/admin.activity'
 import { Route as AdminCatalogRouteImport } from './routes/admin.catalog'
+import { Route as AdminContentRouteImport } from './routes/admin.content'
 import { Route as AdminCustomersRouteImport } from './routes/admin.customers'
 import { Route as AdminDeliveryRouteImport } from './routes/admin.delivery'
 import { Route as AdminInventoryRouteImport } from './routes/admin.inventory'
@@ -179,6 +180,11 @@ const AdminActivityRoute = AdminActivityRouteImport.update({
 const AdminCatalogRoute = AdminCatalogRouteImport.update({
   id: '/catalog',
   path: '/catalog',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminContentRoute = AdminContentRouteImport.update({
+  id: '/content',
+  path: '/content',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminCustomersRoute = AdminCustomersRouteImport.update({
@@ -370,6 +376,7 @@ export interface FileRoutesByFullPath {
   '/account/wishlist': typeof AccountWishlistRoute
   '/admin/activity': typeof AdminActivityRoute
   '/admin/catalog': typeof AdminCatalogRouteWithChildren
+  '/admin/content': typeof AdminContentRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/delivery': typeof AdminDeliveryRoute
   '/admin/inventory': typeof AdminInventoryRouteWithChildren
@@ -424,6 +431,7 @@ export interface FileRoutesByTo {
   '/support': typeof SupportRoute
   '/account/wishlist': typeof AccountWishlistRoute
   '/admin/activity': typeof AdminActivityRoute
+  '/admin/content': typeof AdminContentRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/delivery': typeof AdminDeliveryRoute
   '/admin/offers': typeof AdminOffersRoute
@@ -482,6 +490,7 @@ export interface FileRoutesById {
   '/account/wishlist': typeof AccountWishlistRoute
   '/admin/activity': typeof AdminActivityRoute
   '/admin/catalog': typeof AdminCatalogRouteWithChildren
+  '/admin/content': typeof AdminContentRoute
   '/admin/customers': typeof AdminCustomersRoute
   '/admin/delivery': typeof AdminDeliveryRoute
   '/admin/inventory': typeof AdminInventoryRouteWithChildren
@@ -542,6 +551,7 @@ export interface FileRouteTypes {
     | '/account/wishlist'
     | '/admin/activity'
     | '/admin/catalog'
+    | '/admin/content'
     | '/admin/customers'
     | '/admin/delivery'
     | '/admin/inventory'
@@ -596,6 +606,7 @@ export interface FileRouteTypes {
     | '/support'
     | '/account/wishlist'
     | '/admin/activity'
+    | '/admin/content'
     | '/admin/customers'
     | '/admin/delivery'
     | '/admin/offers'
@@ -653,6 +664,7 @@ export interface FileRouteTypes {
     | '/account/wishlist'
     | '/admin/activity'
     | '/admin/catalog'
+    | '/admin/content'
     | '/admin/customers'
     | '/admin/delivery'
     | '/admin/inventory'
@@ -880,6 +892,13 @@ declare module '@tanstack/react-router' {
       path: '/catalog'
       fullPath: '/admin/catalog'
       preLoaderRoute: typeof AdminCatalogRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/content': {
+      id: '/admin/content'
+      path: '/content'
+      fullPath: '/admin/content'
+      preLoaderRoute: typeof AdminContentRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/customers': {
@@ -1162,6 +1181,7 @@ const AdminInventoryRouteWithChildren = AdminInventoryRoute._addFileChildren(
 interface AdminRouteChildren {
   AdminActivityRoute: typeof AdminActivityRoute
   AdminCatalogRoute: typeof AdminCatalogRouteWithChildren
+  AdminContentRoute: typeof AdminContentRoute
   AdminCustomersRoute: typeof AdminCustomersRoute
   AdminDeliveryRoute: typeof AdminDeliveryRoute
   AdminInventoryRoute: typeof AdminInventoryRouteWithChildren
@@ -1178,6 +1198,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminActivityRoute: AdminActivityRoute,
   AdminCatalogRoute: AdminCatalogRouteWithChildren,
+  AdminContentRoute: AdminContentRoute,
   AdminCustomersRoute: AdminCustomersRoute,
   AdminDeliveryRoute: AdminDeliveryRoute,
   AdminInventoryRoute: AdminInventoryRouteWithChildren,
